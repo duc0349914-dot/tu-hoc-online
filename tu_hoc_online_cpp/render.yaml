@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: tu-hoc-online
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: DB_PATH
+        value: /var/data/tu_hoc.db
+    disk:
+      name: tu-hoc-data
+      mountPath: /var/data
+      sizeGB: 1
